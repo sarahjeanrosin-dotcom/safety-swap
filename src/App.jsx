@@ -205,7 +205,7 @@ export default function App() {
 
               <div id="pdf-target">
                 <ComparisonChart analyses={analyses} />
-                <div className="analysis-grid">
+                <div className={`analysis-grid ${analyses.length === 1 ? 'analysis-grid--single' : ''}`}>
                   {analyses.map((a) => (
                     <AnalysisCard key={a.company} data={a} emoji={a._emoji} />
                   ))}

@@ -403,7 +403,7 @@ body {
 }
 
 /* ─── Results Section ─────────────────────────────────────────────────── */
-.results-section { padding: 48px 0; }
+.results-section { padding: 24px 0; }
 .results-actions {
   display: flex;
   align-items: center;
@@ -483,6 +483,9 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
   gap: 24px;
+}
+.analysis-grid--single {
+  grid-template-columns: 1fr;
 }
 @media (max-width: 600px) {
   .analysis-grid { grid-template-columns: 1fr; }
