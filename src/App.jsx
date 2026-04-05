@@ -78,20 +78,14 @@ export default function App() {
     const results = []
     const errs = []
 
-    // Run in parallel (batched to avoid rate limits — max 4 at once)
-    const BATCH = 4
-    for (let i = 0; i < selected.length; i += BATCH) {
-      const batch = selected.slice(i, i + BATCH)
-      const batchResults = await Promise.allSettled(
-        batch.map((c) => fetchAnalysis(c))
-      )
-      batchResults.forEach((r, idx) => {
-        if (r.status === 'fulfilled') {
-          results.push({ ...r.value, _emoji: batch[idx].emoji })
-        } else {
-          errs.push(`${batch[idx].name}: ${r.reason?.message || 'Unknown error'}`)
-        }
-      })
+    // Run sequentially to avoid Anthropic rate limits
+    for (const company of selected) {
+      try {
+        const result = await fetchAnalysis(company)
+        results.push({ ...result, _emoji: company.emoji })
+      } catch (err) {
+        errs.push(`${company.name}: ${err.message || 'Unknown error'}`)
+      }
     }
 
     setAnalyses(results)
