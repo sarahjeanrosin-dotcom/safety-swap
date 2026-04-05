@@ -134,6 +134,29 @@ body {
   background: var(--border);
 }
 
+/* ─── Hypothesis block ───────────────────────────────────────────────── */
+.hypothesis-block {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+}
+.hypothesis-eyebrow {
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.hypothesis-text {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.hypothesis-text strong { color: var(--text-1); }
+
 /* ─── Maslow Pyramid ─────────────────────────────────────────────────── */
 .maslow-section {
   padding: 24px 20px 24px 0;

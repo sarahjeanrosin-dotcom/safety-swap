@@ -4,6 +4,16 @@ import { MASLOW_TIERS } from '../data/companies'
 export default function MaslowSection({ activeTiers = [] }) {
   return (
     <section className="maslow-section">
+      <div className="hypothesis-block">
+        <div className="hypothesis-eyebrow">Hypothesis</div>
+        <p className="hypothesis-text">
+          Security companies exploit <strong>Tier 2 — Safety & Security</strong> of Maslow's
+          Hierarchy to make surveillance feel necessary. By activating fear around home intrusion,
+          identity theft, and personal safety, they structure a specific trade-off: your personal
+          data in exchange for the <em>perception</em> of safety.
+        </p>
+      </div>
+
       <div className="section-label">
         <h2>Maslow's Hierarchy of Needs</h2>
       </div>
