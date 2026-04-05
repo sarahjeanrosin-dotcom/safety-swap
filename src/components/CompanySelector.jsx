@@ -33,8 +33,10 @@ export default function CompanySelector({ selected, onToggle, onAddCustom, onRun
             >
               <div className="company-check">✓</div>
               <div className="company-emoji">{c.emoji}</div>
-              <div className="company-name">{c.name}</div>
-              <div className="company-category">{c.category}</div>
+              <div className="company-text">
+                <div className="company-name">{c.name}</div>
+                <div className="company-category">{c.category}</div>
+              </div>
             </button>
           ))}
         </div>
