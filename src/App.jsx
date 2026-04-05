@@ -137,31 +137,25 @@ export default function App() {
       <Header />
 
       <main>
-        {/* Hero */}
-        <section className="hero">
+        {/* Main interactive panel — pyramid + selector side by side */}
+        <section className="main-panel">
           <div className="container">
-            <div className="hero-eyebrow">Surveillance Capitalism Analysis</div>
-            <h1>
-              The <span className="highlight">Safety</span> Trade-off
-            </h1>
-            <p className="hero-desc">
-              Security companies sell peace of mind — but at what cost? This tool uses AI to
-              analyze how the security industry exploits <strong>Maslow's Tier 2</strong> (Safety &
-              Security needs) to normalize data collection and surveillance. Select companies,
-              run the analysis, and see the language behind the trade-off.
-            </p>
+            <div className="main-panel-layout">
+              <div className="main-panel-left">
+                <MaslowSection activeTiers={activeTiers} />
+              </div>
+              <div className="main-panel-right">
+                <CompanySelector
+                  selected={selected}
+                  onToggle={toggleCompany}
+                  onAddCustom={addCustomCompany}
+                  onRun={runAnalysis}
+                  loading={loading}
+                />
+              </div>
+            </div>
           </div>
         </section>
-
-        <MaslowSection activeTiers={activeTiers} />
-
-        <CompanySelector
-          selected={selected}
-          onToggle={toggleCompany}
-          onAddCustom={addCustomCompany}
-          onRun={runAnalysis}
-          loading={loading}
-        />
 
         {/* Loading */}
         {loading && (

@@ -86,51 +86,31 @@ body {
   margin-left: auto;
 }
 
-/* ─── Hero ───────────────────────────────────────────────────────────── */
-.hero {
-  padding: 72px 0 56px;
-  text-align: center;
+/* ─── Main Panel (two-column: pyramid + selector) ────────────────────── */
+.main-panel {
+  padding: 24px 0 0;
+  border-bottom: 1px solid var(--border);
 }
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-border);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 24px;
+.main-panel-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 0;
+  align-items: start;
 }
-.hero-eyebrow::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s infinite;
+.main-panel-left {
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 73px;
+  max-height: calc(100vh - 73px);
+  overflow-y: auto;
+  padding-right: 0;
 }
-@keyframes pulse {
-  0%,100% { opacity: 1; }
-  50% { opacity: 0.3; }
+.main-panel-right {
+  min-width: 0;
 }
-.hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
-.hero h1 .highlight { color: var(--accent); }
-.hero-desc {
-  max-width: 620px;
-  margin: 0 auto;
-  color: var(--text-2);
-  font-size: 1.05rem;
-  line-height: 1.7;
+@media (max-width: 900px) {
+  .main-panel-layout { grid-template-columns: 1fr; }
+  .main-panel-left { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
 }
 
 /* ─── Section Labels ─────────────────────────────────────────────────── */
@@ -156,8 +136,7 @@ body {
 
 /* ─── Maslow Pyramid ─────────────────────────────────────────────────── */
 .maslow-section {
-  padding: 48px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 24px 20px 24px 0;
 }
 .maslow-layout {
   display: grid;
@@ -220,7 +199,7 @@ body {
 }
 
 /* ─── Company Selector ───────────────────────────────────────────────── */
-.selector-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+.selector-section { padding: 24px 0 24px 32px; }
 .companies-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));

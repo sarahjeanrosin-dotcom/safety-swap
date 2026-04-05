@@ -19,7 +19,6 @@ export default function CompanySelector({ selected, onToggle, onAddCustom, onRun
 
   return (
     <section className="selector-section">
-      <div className="container">
         <div className="section-label">
           <h2>Select Companies to Analyze</h2>
         </div>
@@ -85,7 +84,6 @@ export default function CompanySelector({ selected, onToggle, onAddCustom, onRun
             <span>{count}</span> {count === 1 ? 'company' : 'companies'} selected
           </span>
         </div>
-      </div>
     </section>
   )
 }
